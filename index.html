@@ -417,15 +417,12 @@ document.getElementById('mpg-accept').onclick=()=>choose('yes');document.getElem
 document.querySelectorAll('.route-state').forEach(r=>r.addEventListener('change',page));document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a||!allowed)return;const h=a.getAttribute('href');if(h.startsWith('tel:')||h.startsWith('mailto:'))event('contact_click',{contact_type:h.startsWith('tel:')?'phone':'email',source_page:route()});else{try{const u=new URL(h,location.href);if(u.hostname==='proplanner.golfbox.dk')event('booking_click',{source_page:route(),booking_provider:'GolfBox'});}catch(e){}}},true);
 let saved;try{saved=JSON.parse(localStorage.getItem(key))}catch(e){}if(saved&&saved.expires>Date.now()&&['yes','no'].includes(saved.value)){if(saved.value==='yes')start();else clearCookies()}else{clearCookies();banner.hidden=false;}
 })();
-</script><style id="mpg-hero-credentials-v222">
-.hero-copy .hero-credentials{align-items:stretch;gap:12px;margin-top:18px;padding-top:12px;}
-.hero-copy .hero-credentials .pga-credential,.hero-copy .hero-credentials .tm-credential{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;gap:4px;padding:0 8px;min-width:0;}
-.hero-copy .hero-credentials .tm-credential{border-left:1px solid #C7A24C;}
-.hero-copy .hero-credentials .hero-logo-link{display:flex;align-items:center;justify-content:center;width:100%;height:76px;flex:0 0 76px;margin:0;}
-.hero-copy .hero-credentials .pga-credential img{width:72px;height:72px;flex:none;}
-.hero-copy .hero-credentials .tm-credential img{width:180px;max-width:90%;height:auto;margin:0;}
-.hero-copy .hero-credentials strong{display:block;font-size:15px;line-height:1.35;}
-.hero-copy .hero-credentials small{display:block;font-size:12px;line-height:1.4;}
-.hero-copy .hero-credentials .pga-credential>div{display:flex;flex-direction:column;gap:4px;}
-@media(max-width:700px){.hero-copy .hero-credentials{gap:8px;margin-top:16px;padding-top:10px;}.hero-copy .hero-credentials .hero-logo-link{height:60px;flex-basis:60px;}.hero-copy .hero-credentials .pga-credential img{width:56px;height:56px;}.hero-copy .hero-credentials .pga-credential,.hero-copy .hero-credentials .tm-credential{padding:0 5px;}}
+</script><style id="mpg-hero-credentials-v223">
+.hero-copy .hero-credentials{position:relative;gap:12px;margin-top:18px;padding-top:14px;}
+.hero-copy .hero-credentials .pga-credential{justify-content:center;}
+.hero-copy .hero-credentials .tm-credential{border-left:0;padding-left:0;justify-self:center;width:fit-content;max-width:100%;}
+.hero-copy .hero-credentials .tm-credential img{width:160px;max-width:100%;}
+.hero-copy .hero-credentials::after{content:"";position:absolute;left:50%;top:14px;bottom:0;width:1px;background:#C7A24C;pointer-events:none;}
+@media(min-width:701px){.hero-copy .hero-credentials .pga-credential{padding-right:8px;}.hero-copy .hero-credentials .tm-credential{padding-left:8px;}.hero-inner{align-items:center;}.hero-copy{align-self:center;}}
+@media(max-width:700px){.hero-copy .hero-credentials{gap:10px;margin-top:16px;padding-top:12px;}.hero-copy .hero-credentials::after{top:12px;}.hero-copy .hero-credentials .tm-credential{padding-left:5px;}}
 </style></body></html>
