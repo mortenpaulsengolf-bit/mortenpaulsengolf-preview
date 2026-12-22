@@ -756,9 +756,15 @@ if(root.lang==='en-GB')apply('en-GB',false);
 document.querySelectorAll('.v176-compet-item[aria-expanded]').forEach(card=>{
  const set=open=>card.setAttribute('aria-expanded',String(open));
  const toggle=()=>set(card.getAttribute('aria-expanded')!=='true');
- card.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')set(true)});
- card.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')set(false)});
- card.addEventListener('click',e=>{if(e.pointerType!=='mouse'||e.detail===0)toggle()});
+ card.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'&&matchMedia('(hover: hover) and (pointer: fine)').matches)set(true)});
+ card.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'&&matchMedia('(hover: hover) and (pointer: fine)').matches)set(false)});
+ let touchPress=false;
+ card.addEventListener('pointerdown',e=>{touchPress=e.pointerType!=='mouse'});
+ card.addEventListener('touchstart',()=>{touchPress=true},{passive:true});
+ card.addEventListener('click',e=>{
+   if(touchPress||!matchMedia('(hover: hover) and (pointer: fine)').matches||e.detail===0)toggle();
+   touchPress=false;
+ });
  card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle()}else if(e.key==='Escape')set(false)});
  card.addEventListener('blur',()=>set(false));
 });
