@@ -603,19 +603,34 @@ main .onform-downloads{gap:16px}
 #top .v176-compet-grid .v176-compet-item:hover,#top .v176-compet-grid .v176-compet-item[aria-expanded="true"]{background:#347795!important}
 @media(max-width:600px){#top .v176-compet-grid{padding:16px 8px}#top .v176-compet-grid .v176-compet-item{padding:12px 8px}}
 </style><style>.golf-editorial-copy .editorial-pass-frame{display:flex;align-items:center;justify-content:center;width:100%;box-sizing:border-box;background:#173D53;border:1px solid #C7A24C;border-radius:12px;padding:clamp(16px,3vw,32px);margin-top:24px}.golf-editorial-copy .editorial-pass-frame .btn{width:100%;box-sizing:border-box;justify-content:center;text-align:center;margin:0;white-space:normal}</style><style id="mpg-global-gold-action-frame">
-/* Shared navy surround for gold actions; existing framed hero and editorial CTA remain intact. */
-body :is(.btn:not(.subtle),.install-native,#mpg-consent .mpg-choice button):not(.hero-copy *):not(.editorial-pass-frame *) {
+/* Shared three-tone CTA: gold centre, lighter blue surround, narrow navy outer edge. */
+html body :is(.btn:not(.subtle),.install-native,#mpg-consent .mpg-choice button):not(.hero-copy *):not(.editorial-pass-frame *) {
  box-sizing:border-box!important;
- border:clamp(8px,1.15vw,16px) solid #173D53!important;
- outline:1px solid #C7A24C;
- outline-offset:0;
- border-radius:18px!important;
+ border:clamp(7px,1vw,12px) solid #23536C!important;
+ box-shadow:0 0 0 1px #C7A24C,0 0 0 5px #173D53,0 0 0 6px #C7A24C!important;
+ outline:none;
+ border-radius:12px!important;
  background-clip:padding-box!important;
- max-width:100%;
+ max-width:calc(100% - 12px);
 }
-body :is(.btn:not(.subtle),.install-native,#mpg-consent .mpg-choice button):not(.hero-copy *):not(.editorial-pass-frame *):focus-visible {
- outline:2px solid #C7A24C;outline-offset:3px;
+html body :is(.btn:not(.subtle),.install-native,#mpg-consent .mpg-choice button):not(.hero-copy *):not(.editorial-pass-frame *):is(:hover,:focus-visible) {
+ border-color:#23536C!important;
 }
+html body :is(.btn:not(.subtle),.install-native,#mpg-consent .mpg-choice button):not(.hero-copy *):not(.editorial-pass-frame *):focus-visible {
+ outline:2px solid #C7A24C;outline-offset:8px;
+}
+html body .golf-editorial-copy .editorial-pass-frame {
+ background:#23536C!important;
+ box-shadow:inset 0 0 0 5px #173D53,inset 0 0 0 6px #C7A24C!important;
+}
+html body .hero-copy .btn:not(.subtle) {
+ border:8px solid #23536C!important;
+ border-radius:12px!important;
+ box-shadow:0 0 0 1px #C7A24C,0 0 0 5px #173D53,0 0 0 6px #C7A24C!important;
+ background-clip:padding-box!important;
+ max-width:calc(100% - 12px);
+}
+html body .hero-copy .btn:not(.subtle):focus-visible {outline:2px solid #C7A24C;outline-offset:8px}
 </style><style id="mpg-sitewide-blue-content-panels">
 /* Match the home competence and quick-link panels. Double inset shadow keeps the outer gold line and inner gold line without changing layout. */
 html body main :is(.infopanel,.card,.newsbox,.form,.result,.v179-guide,.v179-faq details,.golf-links-group,.clip-price,.academygrid > label,.golfboxlinks > a,.onform-downloads > a,.onform-downloads > label,.installbox,.v309-card,.v309-panel,.v313-card,.v313-info,.v305-team) {
