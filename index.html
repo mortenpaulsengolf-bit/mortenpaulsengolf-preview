@@ -882,13 +882,15 @@ html body main #top.homeview > .hero .hero-copy .hero-booking-actions > .btn:is(
 @media(min-width:850px) and (max-width:1150px){html body main #top.homeview > .hero .hero-copy .hero-booking-actions{grid-template-columns:1fr!important}}
 </style>
 <style id="mpg-training-booking-gold-actions">
-/* Primary booking actions on the individual lessons page. */
+/* Primary booking actions on the individual lessons and TrackMan/Onform pages. */
 html body main #traening > .clip-prices + a.btn,
-html body main #traening .v208-guide-actions > a.btn{
+html body main #traening .v208-guide-actions > a.btn,
+html body main #trackman .tm-action-pair > a.btn.route-link{
  background:#C7A24C!important;color:#163B4E!important;border-color:#C7A24C!important;text-shadow:none!important;
 }
 html body main #traening > .clip-prices + a.btn:is(:hover,:focus-visible),
-html body main #traening .v208-guide-actions > a.btn:is(:hover,:focus-visible){
+html body main #traening .v208-guide-actions > a.btn:is(:hover,:focus-visible),
+html body main #trackman .tm-action-pair > a.btn.route-link:is(:hover,:focus-visible){
  background:#D8B766!important;color:#163B4E!important;border-color:#D8B766!important;
  box-shadow:0 0 9px rgba(199,162,76,.38)!important;
 }
