@@ -942,9 +942,9 @@ html body main #udviklingsforloeb .v210-concepts .clip-price > .v233-concept-hea
   if(!r.width||!r.height||!portrait.naturalWidth||!portrait.naturalHeight){sticker.style.display='none';return;}
   const scale=Math.min(r.width/portrait.naturalWidth,r.height/portrait.naturalHeight);
   const w=portrait.naturalWidth*scale,h=portrait.naturalHeight*scale;
-  const size=Math.min(w*.31,h*.32);
+  const size=Math.min(w*.35,h*.36);
   sticker.style.width=size+'px';sticker.style.height=size+'px';
-  sticker.style.left=(r.right-p.left-photo.clientLeft-w+w*.54)+'px';
+  sticker.style.left=(r.right-p.left-photo.clientLeft-w+w*.49)+'px';
   sticker.style.top=(r.bottom-p.top-photo.clientTop-h*.027-size)+'px';
   sticker.style.display='block';
  }
