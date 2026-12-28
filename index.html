@@ -898,27 +898,53 @@ html body main .v179-guide .v208-guide-actions>.btn{width:100%!important;min-wid
 </style><style id="mpg-home-gold-actions">
 html body main #top.homeview > .hero .hero-inner .hero-copy{border:0!important;border-radius:12px!important;background:rgba(23,61,83,.86)!important;box-shadow:none!important}
 html body main #top.homeview > .hero .hero-copy .hero-booking-actions{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;align-items:stretch!important;gap:12px!important}
-html body main #top.homeview > .hero .hero-copy .hero-booking-actions > .btn{display:flex!important;align-items:center!important;justify-content:center!important;background:#C7A24C!important;color:#163B4E!important;border:1px solid #C7A24C!important;border-radius:8px!important;box-shadow:none!important;text-shadow:none!important;width:100%!important;height:100%!important;min-height:64px!important;padding:12px 8px!important;text-align:center!important;white-space:normal!important;cursor:pointer}
-html body main #top.homeview > .hero .hero-copy .hero-booking-actions > .btn:is(:hover,:focus-visible){background:#D8B766!important;color:#163B4E!important;border-color:#D8B766!important;box-shadow:0 0 9px rgba(199,162,76,.38)!important}
+html body main #top.homeview > .hero .hero-copy .hero-booking-actions > .btn{display:flex!important;align-items:center!important;justify-content:center!important;border:1px solid #C7A24C!important;border-radius:8px!important;width:100%!important;height:100%!important;min-height:64px!important;padding:12px 8px!important;text-align:center!important;white-space:normal!important;cursor:pointer}
 @media(max-width:350px){html body main #top.homeview > .hero .hero-copy .hero-booking-actions{grid-template-columns:1fr!important}}
 @media(min-width:850px) and (max-width:1150px){html body main #top.homeview > .hero .hero-copy .hero-booking-actions{grid-template-columns:1fr!important}}
 </style>
 <style id="mpg-training-booking-gold-actions">
-/* Consistent gold primary booking actions on all pages. */
+/* Satin gold: a subtle tonal finish, no exterior glow. Keep every gold action visually consistent. */
+:root{
+ --mpg-gold-satin:linear-gradient(180deg,#CDAE5C 0%,#C7A24C 52%,#C29E4A 100%);
+ --mpg-gold-satin-hover:linear-gradient(180deg,#D0B060 0%,#CBA650 52%,#C7A24C 100%);
+ --mpg-gold-inner-light:inset 0 1px 0 rgba(255,244,211,.25);
+ --mpg-gold-text-light:0 0 5px rgba(255,248,218,.60);
+}
+html body main #top.homeview > .hero .hero-copy .hero-booking-actions > .btn,
 html body main #hvorfor-golftraening .hero-booking-actions > .btn,
 html body a.btn.mpg-primary-booking:not(.subtle),
 html body main #traening > .clip-prices + a.btn,
 html body main #traening .v208-guide-actions > a.btn,
-html body main #trackman .tm-action-pair > a.btn.route-link{
- background:#C7A24C!important;color:#163B4E!important;border-color:#C7A24C!important;text-shadow:none!important;
+html body main #trackman .tm-action-pair > a.btn.route-link,
+html body #mpg-consent .mpg-choice button,
+html body .legal-dialog button.btn:not(.subtle){
+ background:#C7A24C var(--mpg-gold-satin)!important;
+ color:#163B4E!important;border-color:#C7A24C!important;
+ box-shadow:var(--mpg-gold-inner-light)!important;text-shadow:none!important;
+ transition:text-shadow .2s ease,border-color .2s ease!important;
 }
+html body main #top.homeview > .hero .hero-copy .hero-booking-actions > .btn:is(:hover,:focus-visible),
 html body main #hvorfor-golftraening .hero-booking-actions > .btn:is(:hover,:focus-visible),
 html body a.btn.mpg-primary-booking:not(.subtle):is(:hover,:focus-visible),
 html body main #traening > .clip-prices + a.btn:is(:hover,:focus-visible),
 html body main #traening .v208-guide-actions > a.btn:is(:hover,:focus-visible),
-html body main #trackman .tm-action-pair > a.btn.route-link:is(:hover,:focus-visible){
- background:#D8B766!important;color:#163B4E!important;border-color:#D8B766!important;
- box-shadow:0 0 9px rgba(199,162,76,.38)!important;
+html body main #trackman .tm-action-pair > a.btn.route-link:is(:hover,:focus-visible),
+html body #mpg-consent .mpg-choice button:is(:hover,:focus-visible),
+html body .legal-dialog button.btn:not(.subtle):is(:hover,:focus-visible){
+ background:#C7A24C var(--mpg-gold-satin-hover)!important;
+ color:#163B4E!important;border-color:#C9A956!important;
+ box-shadow:var(--mpg-gold-inner-light)!important;
+ text-shadow:var(--mpg-gold-text-light)!important;
+}
+@media(prefers-reduced-motion:reduce){
+ html body main #top.homeview > .hero .hero-copy .hero-booking-actions > .btn,
+ html body main #hvorfor-golftraening .hero-booking-actions > .btn,
+ html body a.btn.mpg-primary-booking:not(.subtle),
+ html body main #traening > .clip-prices + a.btn,
+ html body main #traening .v208-guide-actions > a.btn,
+ html body main #trackman .tm-action-pair > a.btn.route-link,
+ html body #mpg-consent .mpg-choice button,
+ html body .legal-dialog button.btn:not(.subtle){transition:none!important}
 }
 </style><style id="mpg-about-subpages">
 /* Keep the About overview, but show selected content as a standalone subpage. */
