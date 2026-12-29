@@ -5,7 +5,7 @@
  if(!ctx)return;
  canvas.className='mpg-ny';canvas.setAttribute('aria-hidden','true');photo.after(canvas);
  const poses=[0,640,760,880,1000,1120,1230,1320,1390,1450,1500,1550,1610,1700,1830];
- let X,Y,Z,H,S,F,W,visible=false,raf=0,start,previous;
+ let X,Y,Z,H,S,F,W,unit,pinX,pinY,visible=false,raf=0,start,previous;
  const scene=hero.parentElement;
  function layout(){
   const p=photo.getBoundingClientRect(),r=portrait.getBoundingClientRect(),a=hero.getBoundingClientRect();
@@ -13,27 +13,27 @@
   const mobile=matchMedia('(max-width:849px)').matches,w=a.width,h=p.height;
   const scale=Math.min(r.width/portrait.naturalWidth,r.height/portrait.naturalHeight);
   H=portrait.naturalHeight*scale;
-  const left=mobile?0:Math.floor(.46*w);
+  const left=0;
   W=w-left;
   const res=Math.min(devicePixelRatio,2);
   canvas.width=Math.ceil(W*res);canvas.height=Math.ceil(h*res);
   canvas.style.width=W+'px';canvas.style.height=h+'px';ctx.setTransform(res,0,0,res,0,0);
-  // Locate the fairway from the course photo's crop, and the zip from the contained portrait.
-  const aim=h-H*.22;
-  const bw=mobile?w*2.15:Math.max(w,aim/.422);
-  const offset=mobile?(h-bw*1001/1500)*.38:Math.max(h-bw*1001/1500,Math.min(0,aim-bw*.422));
+  // Photograph 1500 x 1001. White pin at (51,477), standing player ~36 px tall.
+  unit=mobile?w*1.03/1500:Math.max(w/1500,h/1001);
+  const offset=mobile?h-unit*1001:Math.max(h-unit*1001,Math.min(0,h*.82-unit*630));
   if(!mobile&&!reduce.matches){
-   scene.style.setProperty('background-size',bw+'px auto','important');
-   scene.style.setProperty('background-position','63.4% '+offset+'px','important');
+   scene.style.setProperty('background-size',unit*1500+'px auto','important');
+   scene.style.setProperty('background-position','left '+offset+'px','important');
   }else{
    scene.style.removeProperty('background-size');scene.style.removeProperty('background-position');
   }
   previous=null;
-  X=(w-bw)*(mobile ? .98 : .634)+bw*.634-left;
-  Y=offset+bw*.422;
-  Z=r.right-a.left-portrait.naturalWidth*scale*.555-left;
+  pinX=unit*51;pinY=offset+unit*477;
+  X=Math.min(unit*(mobile?579:951),w*.65);
+  Y=offset+unit*(mobile?636:630);
+  Z=r.right-a.left-portrait.naturalWidth*scale*.555;
   F=r.bottom-p.top-H*.217;
-  S=Math.min(H*.34,w*(mobile ? .238 : .1),X*1.16);
+  S=unit*42;
  }
  function spark(x,y,r,t,phase){
   if(t<0||t>=1)return;
@@ -54,26 +54,43 @@
   ctx.clearRect(0,0,canvas.width,canvas.height);
   const frame=poses.filter(t=>ms>=t).length-1;
   ctx.save();
-  ctx.globalAlpha=Math.min(1,(ms+40)/300,Math.max(0,(7750-ms)/650));
+  ctx.globalAlpha=Math.min(1,(ms+40)/300,Math.max(0,(12500-ms)/650));
   ctx.fillStyle='rgba(20,32,12,.42)';ctx.beginPath();ctx.ellipse(X,Y,S*.29,S*.026,0,0,Math.PI*2);ctx.fill();
-  ctx.drawImage(sprite,frame%5*226,Math.floor(frame/5)*176,226,176,X-S*270/352,Y-S*337/352,S*452/352,S);
+  ctx.translate(X,Y);ctx.scale(-1,1);ctx.imageSmoothingQuality="high";
+  ctx.drawImage(sprite,frame%5*226,Math.floor(frame/5)*176,226,176,-S*270/352,-S*337/352,S*452/352,S);
   ctx.restore();
-  const t=(ms-1530)/950;
-  if(t>=0&&t<1){
-   const x=X+S*.092,y=Y-S*.033;
-   for(let i=10;i>=0;i--){
-    const u=t-i*.006;if(u<0)continue;
-    ctx.fillStyle=i?'rgba(255,221,132,'+(.35-i*.033)+')':'white';
-    ctx.beginPath();ctx.arc(x+(Z-x)*u,y+(F-y)*u-4*u*(1-u)*H*.19,Math.max(2,S*.017)*(1+u*1.22)*(1-i*.069),0,Math.PI*2);ctx.fill();
-   }
+  const t=(ms-1530)/1000,air=4.65;
+  const radius=Math.max(1.45,unit*1.65);
+  const from=X-S*.092,ground=Y-S*.018;
+  // About 18 px/metre at the pin. Land 4 m short, check and roll the last metres.
+  const land=pinX+72*unit;
+  let bx=from,by=ground,lift=0;
+  if(t>0&&t<air){
+   const u=t/air,progress=u*(1.46-.46*u);
+   bx=from+(land-from)*progress;
+   by=ground+(pinY+5*unit-ground)*progress;
+   lift=Math.min((from-land)*.24,Math.min(ground,pinY)*.84)*4*u*(1-u)*(.92+.16*u);
+  }else if(t>=air){
+   const dt=t-air;
+   const hop=Math.min(1,dt/.29),skip=Math.min(1,Math.max(0,(dt-.29)/.125));
+   const roll=Math.min(1,Math.max(0,(dt-.415)/1.32));
+   const travel=12*hop+4*skip+20*roll*(2-roll);
+   bx=land-travel*unit;by=pinY+(5-travel/12)*unit;
+   lift=unit*(4.4*4*hop*(1-hop)+.8*4*skip*(1-skip));
   }
-  const time=(ms-2480)/1000;
+  ctx.save();ctx.globalAlpha=Math.min(1,(ms+40)/300,Math.max(0,(12500-ms)/650));
+  if(lift<10*unit){
+   ctx.fillStyle='rgba(25,36,6,.58)';ctx.beginPath();ctx.ellipse(bx+.5,by,radius*1.25,radius*.48,0,0,Math.PI*2);ctx.fill();
+  }
+  ctx.shadowColor='rgba(0,0,0,.8)';ctx.shadowBlur=2;ctx.fillStyle='#fff';
+  ctx.beginPath();ctx.arc(bx,by-lift-radius,radius,0,Math.PI*2);ctx.fill();ctx.restore();
+  const time=(ms-7950)/1000;
   if(time<0)return;
   spark(Z,F,H*.215,time/1.26,0);
   spark(Z-H*.29,F-H*.055,H*.135,(time-.19)/1.22,1);
   spark(Z+H*.29,F-H*.07,H*.125,(time-.34)/1.14,2);
   if(time<.18)return;
-  ctx.save();ctx.globalAlpha=Math.min(1,(time-.18)/.42,Math.max(0,(7.75-ms/1000)/.65));
+  ctx.save();ctx.globalAlpha=Math.min(1,(time-.18)/.42,Math.max(0,(12.5-ms/1000)/.65));
   const en=document.documentElement.lang.startsWith('en');
   ctx.textAlign='center';ctx.textBaseline='middle';ctx.shadowColor='#080a09';ctx.shadowBlur=5;ctx.shadowOffsetY=1;
   ctx.font='bold '+H*.107+'px Georgia,serif';ctx.fillStyle='#ffda78';
@@ -85,8 +102,8 @@
  }
  function loop(now){
   if(start==null)start=now;
-  const ms=(now-start)%8500;
-  const key=ms>=7750?'blank':ms>4100&&ms<7100?'greeting':Math.floor(ms/16);
+  const ms=(now-start)%13000;
+  const key=ms>=12500?'blank':ms>9600&&ms<11850?'greeting':Math.floor(ms/16);
   if(W&&key!==previous){draw(ms);previous=key}
   raf=requestAnimationFrame(loop);
  }
