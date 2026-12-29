@@ -50,7 +50,8 @@
   }
   ctx.restore();
  }
- function draw(ms){
+ const trainingFrom=Date.parse('2027-01-03T00:00:00+01:00');
+ function draw(ms,training){
   ctx.clearRect(0,0,canvas.width,canvas.height);
   const frame=poses.filter(t=>ms>=t).length-1;
   ctx.save();
@@ -93,6 +94,15 @@
   ctx.save();ctx.globalAlpha=Math.min(1,(time-.18)/.42,Math.max(0,(12.5-ms/1000)/.65));
   const en=document.documentElement.lang.startsWith('en');
   ctx.textAlign='center';ctx.textBaseline='middle';ctx.shadowColor='#080a09';ctx.shadowBlur=5;ctx.shadowOffsetY=1;
+  if(training){
+   const lines=en?['I hope to see you','for golf coaching at','Tange Sø Golf Club']:['Jeg håber vi ses','til golftræning i','Tange Sø Golfklub'];
+   lines.forEach((line,i)=>{
+    ctx.font=i===2?'bold '+Math.max(13,H*.078)+'px Georgia,serif':'600 '+Math.max(12,H*.061)+'px system-ui,sans-serif';
+    ctx.fillStyle=i===2?'#ffda78':'#fffaf0';
+    ctx.fillText(line,Z,F+H*(i*.087-.054),H*.82);
+   });
+   ctx.restore();return;
+  }
   ctx.font='bold '+H*.107+'px Georgia,serif';ctx.fillStyle='#ffda78';
   ctx.fillText(en?'Happy New Year':'Godt nytår',Z,F,H*.81);
   ctx.font='600 '+Math.max(11,H*.049)+'px system-ui,sans-serif';ctx.fillStyle='#fffaf0';
@@ -103,8 +113,9 @@
  function loop(now){
   if(start==null)start=now;
   const ms=(now-start)%13000;
-  const key=ms>=12500?'blank':ms>9600&&ms<11850?'greeting':Math.floor(ms/16);
-  if(W&&key!==previous){draw(ms);previous=key}
+  const training=Date.now()>=trainingFrom;
+  const key=ms>=12500?'blank':ms>9600&&ms<11850?('greeting'+training):Math.floor(ms/16);
+  if(W&&key!==previous){draw(ms,training);previous=key}
   raf=requestAnimationFrame(loop);
  }
  function sync(){
