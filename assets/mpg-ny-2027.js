@@ -61,7 +61,6 @@
   ctx.drawImage(sprite,frame%5*226,Math.floor(frame/5)*176,226,176,-S*270/352,-S*337/352,S*452/352,S);
   ctx.restore();
   const t=(ms-1530)/1000,air=4.65;
-  const radius=Math.max(1.45,unit*1.65);
   const from=X-S*.092,ground=Y-S*.018;
   // About 18 px/metre at the pin. Land 4 m short, check and roll the last metres.
   const land=pinX+72*unit;
@@ -80,10 +79,13 @@
    lift=unit*(4.4*4*hop*(1-hop)+.8*4*skip*(1-skip));
   }
   ctx.save();ctx.globalAlpha=Math.min(1,(ms+40)/300,Math.max(0,(12500-ms)/650));
+  // Scale with the photograph and recede smoothly toward the green.
+  const distance=Math.min(1,Math.max(0,(from-bx)/(from-land)));
+  const radius=Math.max(.65,unit*1.24)*(1-.30*distance);
   if(lift<10*unit){
-   ctx.fillStyle='rgba(25,36,6,.58)';ctx.beginPath();ctx.ellipse(bx+.5,by,radius*1.25,radius*.48,0,0,Math.PI*2);ctx.fill();
+   ctx.fillStyle='rgba(25,36,6,.58)';ctx.beginPath();ctx.ellipse(bx+radius*.2,by,radius*1.08,radius*.36,0,0,Math.PI*2);ctx.fill();
   }
-  ctx.shadowColor='rgba(0,0,0,.8)';ctx.shadowBlur=2;ctx.fillStyle='#fff';
+  ctx.shadowColor='rgba(0,0,0,.55)';ctx.shadowBlur=radius;ctx.fillStyle='#fff';
   ctx.beginPath();ctx.arc(bx,by-lift-radius,radius,0,Math.PI*2);ctx.fill();ctx.restore();
   const time=(ms-7950)/1000;
   if(time<0)return;
