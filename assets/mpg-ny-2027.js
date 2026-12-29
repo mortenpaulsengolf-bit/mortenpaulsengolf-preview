@@ -78,8 +78,9 @@
   ctx.textAlign='center';ctx.textBaseline='middle';ctx.shadowColor='#080a09';ctx.shadowBlur=5;ctx.shadowOffsetY=1;
   ctx.font='bold '+H*.107+'px Georgia,serif';ctx.fillStyle='#ffda78';
   ctx.fillText(en?'Happy New Year':'Godt nytår',Z,F,H*.81);
-  ctx.font='600 '+Math.max(11,H*.046)+'px system-ui,sans-serif';ctx.fillStyle='#fffaf0';
-  ctx.fillText(en?'… at Tange Sø Golf Club in 2027':'… i Tange Sø Golfklub i 2027',Z,F+H*.098,H*.82);
+  ctx.font='600 '+Math.max(11,H*.049)+'px system-ui,sans-serif';ctx.fillStyle='#fffaf0';
+  const lines=en?['I hope to see you at','Tange Sø Golf Club in 2027']:['Jeg håber vi ses i','Tange Sø Golfklub i 2027'];
+  lines.forEach((line,i)=>ctx.fillText(line,Z,F+H*(.086+i*.064),H*.82));
   ctx.restore();
  }
  function loop(now){
