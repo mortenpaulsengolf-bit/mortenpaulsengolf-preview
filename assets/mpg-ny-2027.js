@@ -105,7 +105,7 @@
    });
    ctx.restore();return;
   }
-  ctx.font='bold '+H*.107+'px Georgia,serif';ctx.fillStyle='#ffda78';
+  ctx.font='bold '+H*.107+'px Georgia,serif';ctx.fillStyle='#C7A24C';
   ctx.fillText(en?'Happy New Year':'Godt nytår',Z,F,H*.81);
   ctx.font='600 '+Math.max(11,H*.049)+'px system-ui,sans-serif';ctx.fillStyle='#fffaf0';
   const lines=en?['I hope to see you at','Tange Sø Golf Club in 2027']:['Jeg håber vi ses i','Tange Sø Golfklub i 2027'];
