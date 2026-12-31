@@ -132,7 +132,7 @@
   Object.assign(overlay.style,{position:'absolute',inset:'0',width:'100%',height:'100%',zIndex:'3',pointerEvents:'none'});
   picture.after(overlay);
   // Contact uses the 1440 × 958 photo cropped to 2:1 at 58% vertically.
-  const IW=2048,IH=contact?1024:666,playerX=contact?785:951,playerY=contact?497:565,playerSize=contact?46:41;
+  const IW=2048,IH=contact?1024:666,playerX=contact?785:951,playerY=contact?497:565,playerSize=contact?64:41;
   const pinX=contact?68:463,pinY=contact?450:556,fromX=playerX-playerSize*.092,fromY=playerY-playerSize*.018;
   const landX=pinX-(contact?32:48),landY=pinY-3,stopX=pinX-8,stopY=pinY;
   const impact=1530,air=3.35,cycle=11000;
