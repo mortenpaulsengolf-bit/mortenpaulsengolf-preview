@@ -654,7 +654,8 @@ html body main :is(.infopanel,.card,.v309-panel,.v313-info) :is(.infopanel,.card
 #kontakt .mpg-contact-banner{width:100%;height:auto;display:block;margin:28px 0;border:1px solid #C7A24C;border-radius:12px;box-sizing:border-box}
 #kontakt .club-details{display:flex;gap:16px;align-items:center}
 #kontakt .club-details .v295-contact-logos{width:28%;max-width:155px;flex:none}
-#kontakt .v297-contact-photos{border:none;margin:24px 0;padding:0}
+#kontakt .v297-contact-photos{position:relative;border:none;margin:24px 0;padding:0}
+#kontakt .v297-contact-photos>.mpg-panorama-shot{inset:1px!important;width:calc(100% - 2px)!important;height:calc(100% - 2px)!important}
 #kontakt .contact-logo-grid .om-contact-actions{display:flex;margin:18px 0 0}
 #kontakt .contact-logo-grid .om-contact-actions .btn{margin:0;min-height:48px;justify-content:center}
 @media(max-width:600px){#kontakt .contact-logo-grid .om-contact-actions .btn{width:100%;max-width:390px;box-sizing:border-box}}
@@ -1052,7 +1053,7 @@ html body main :is(#udviklingsforloeb,#traen-sammen) .v210-concepts .clip-price 
 }
 @media(prefers-reduced-motion:reduce){#top .mpg-ny,#top .hero-photo::before{display:none!important}}
 </style>
-<script defer src="assets/mpg-ny-2027.js?v=panorama-wedge2"></script>
+<script defer src="assets/mpg-ny-2027.js?v=contact-wedge3"></script>
 <style id="mpg-elite-gold-figures">
 /* Gold highlights for static tournament headings, team figures and dates. */
 html body main #elitetraening .v305-team > h3,
